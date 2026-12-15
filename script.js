@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================
-  // 2. PEMUTAR MUSIK (PLAY/PAUSE, MUTE, VOLUME)
+  // 2. PEMUTAR MUSIK (PLAY/PAUSE, MUTE, VOLUME, AUTO-UNLOCK)
   // =========================================================
   const music = document.getElementById("bgMusic");
   const musicBtn = document.getElementById("musicBtn");
@@ -34,13 +34,23 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function tryPlayMusic() {
+    if (!music.paused) return;
     try {
+      music.muted = false;
       await music.play();
+      ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) =>
+        document.removeEventListener(evt, tryPlayMusic)
+      );
     } catch (e) {
-      // Abaikan jika browser memblokir atau file lagu belum dimasukkan
+      // Menunggu sentuhan pertama di layar jika diblokir browser
     }
     syncMusicButtons();
   }
+
+  tryPlayMusic();
+  ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) =>
+    document.addEventListener(evt, tryPlayMusic, { once: true })
+  );
 
   document.getElementById("startDayBtn").addEventListener("click", () => {
     tryPlayMusic();
@@ -51,7 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  musicBtn.addEventListener("click", () => {
+  musicBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
     if (music.paused) {
       tryPlayMusic();
     } else {
@@ -60,7 +71,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  muteBtn.addEventListener("click", () => {
+  muteBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
     music.muted = !music.muted;
     syncMusicButtons();
   });
@@ -240,10 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("skipBtn").addEventListener("click", () => {
-    const item = questions[step];
-    if (!responses[item.id]) {
-      responses[item.id] = { id: item.id, category: item.cat, question: item.q, answer: "Dilewati", note: stepNote.value.trim() };
-    }
+    saveNoteForStep();
     if (step < questions.length - 1) {
       step++;
       renderQuestion();
@@ -352,7 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
           readableDate: new Date().toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" })
         });
       }
-      status.textContent = "Harapan kamu udah tersimpan. Semoga satu per satu bisa terwujud ya! 💛";
+      status.textContent = "Makasih ya udah nulis harapan kamu 🌷 Semoga satu per satu bisa terwujud!";
       wishText.value = "";
       document.getElementById("charCount").textContent = "0 / 1000";
       if (typeof triggerConfetti === "function") triggerConfetti();
