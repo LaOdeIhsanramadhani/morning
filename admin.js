@@ -9,7 +9,6 @@ const loginBox = document.getElementById("loginBox");
 const dashboard = document.getElementById("dashboard");
 const loginMsg = document.getElementById("loginMsg");
 
-// Peta penerjemah kode jawaban ke teks utuh
 const QUESTION_MAP = {
   q1: "1. Semalam tidurnya nyenyak ngga?",
   q2: "2. Bangun tidur badan rasanya gimana?",
@@ -50,8 +49,10 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 document.getElementById("logoutBtn").addEventListener("click", () => auth.signOut());
 
 function formatTime(ts) {
-  if (!ts) return "-";
-  return new Date(ts).toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" });
+  if (!ts) return "Baru saja";
+  const dateObj = new Date(ts);
+  if (isNaN(dateObj.getTime())) return String(ts);
+  return dateObj.toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" });
 }
 
 function loadData() {
@@ -67,19 +68,38 @@ function loadData() {
     Object.entries(val).reverse().forEach(([id, item]) => {
       const div = document.createElement("div");
       div.className = "item";
-      let html = `<div class="item-time">🕒 ${formatTime(item.createdAt || item.timestamp)}</div>`;
 
-      const answers = item.answers || {};
-      const notes = item.notes || {};
-      Object.keys(answers).forEach((k) => {
-        const label = QUESTION_MAP[k] || k;
-        const ansText = typeof answers[k] === "object" ? (answers[k].label || answers[k].answer || JSON.stringify(answers[k])) : answers[k];
-        const noteText = notes[k] || (typeof answers[k] === "object" ? answers[k].note : "");
-        html += `<div class="qa-row"><strong>${label}</strong><br>→ ${ansText}${noteText ? `<br><span class="note-tag">Catatan: ${noteText}</span>` : ""}</div>`;
-      });
+      const rawTime = item.createdAt || item.timestamp || item.submittedAt || item.date || item.time;
+      let html = `<div class="item-time">🕒 ${formatTime(rawTime)}</div>`;
 
-      if (item.extraStory) {
-        html += `<div class="qa-row" style="margin-top:8px"><strong>Cerita tambahan:</strong><br>${item.extraStory}</div>`;
+      const listData = item.responses || item.entries || item.items || item.answers || item.data;
+
+      if (Array.isArray(listData)) {
+        listData.forEach((row, idx) => {
+          const qText = row.question || row.title || QUESTION_MAP[row.id] || `Pertanyaan ${idx + 1}`;
+          const aText = row.answer || row.label || row.value || "Dilewati";
+          const nText = row.note || row.catatan || row.stepNote || row.comment || row.detail || "";
+          html += `<div class="qa-row"><strong>${qText}</strong><br>→ ${aText}${nText ? `<br><span class="note-tag">Catatan: ${nText}</span>` : ""}</div>`;
+        });
+      } else if (listData && typeof listData === "object") {
+        const notes = item.notes || item.stepNotes || item.catatan || {};
+        Object.keys(listData).forEach((k) => {
+          const label = QUESTION_MAP[k] || k;
+          const entry = listData[k];
+          const ansText = typeof entry === "object" && entry !== null ? (entry.answer || entry.label || entry.value || JSON.stringify(entry)) : entry;
+          const noteText = notes[k] || (typeof entry === "object" && entry !== null ? (entry.note || entry.catatan || entry.stepNote || entry.comment) : "");
+          html += `<div class="qa-row"><strong>${label}</strong><br>→ ${ansText}${noteText ? `<br><span class="note-tag">Catatan: ${noteText}</span>` : ""}</div>`;
+        });
+      } else {
+        Object.entries(item).forEach(([k, v]) => {
+          if (["createdAt", "timestamp", "submittedAt", "date", "time", "extraStory", "story", "cerita"].includes(k)) return;
+          html += `<div class="qa-row"><strong>${QUESTION_MAP[k] || k}:</strong> ${typeof v === "object" ? JSON.stringify(v) : v}</div>`;
+        });
+      }
+
+      const story = item.extraStory || item.story || item.cerita || item.additionalNote;
+      if (story) {
+        html += `<div class="qa-row" style="margin-top:10px"><strong>Cerita tambahan:</strong><br>${story}</div>`;
       }
 
       html += `<button class="btn del" onclick="deleteItem('morning_checkins','${id}')">Hapus</button>`;
@@ -100,9 +120,11 @@ function loadData() {
     Object.entries(val).reverse().forEach(([id, item]) => {
       const div = document.createElement("div");
       div.className = "item";
+      const rawTime = item.createdAt || item.timestamp || item.submittedAt || item.date;
+      const wishText = typeof item === "string" ? item : (item.wish || item.text || item.message || item.content || JSON.stringify(item));
       div.innerHTML = `
-        <div class="item-time">🕒 ${formatTime(item.createdAt || item.timestamp)}</div>
-        <div class="qa-row">${item.wish || item.text || "-"}</div>
+        <div class="item-time">🕒 ${formatTime(rawTime)}</div>
+        <div class="qa-row">${wishText}</div>
         <button class="btn del" onclick="deleteItem('wishes','${id}')">Hapus</button>
       `;
       box.appendChild(div);
