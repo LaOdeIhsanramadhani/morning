@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "morningCheckins": {
+      "$entry": {
+        ".write": "!data.exists() && newData.hasChildren(['responses', 'createdAt'])",
+        ".validate": "newData.child('responses').hasChildren()"
+      }
+    },
+    "sintaWishes": {
+      "$entry": {
+        ".write": "!data.exists() && newData.hasChildren(['wish', 'createdAt'])",
+        ".validate": "newData.child('wish').isString() && newData.child('wish').val().length > 0 && newData.child('wish').val().length <= 1000"
+      }
+    }
+  }
+}

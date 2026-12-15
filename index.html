@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff9e8" />
+  <title>A Little Morning for Sinta ☀️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dekorasi Langit Pagi Sunny Meadow -->
+  <div class="sky-decor" aria-hidden="true">
+    <div class="sun">☀️</div>
+    <div class="cloud c1">☁️</div>
+    <div class="cloud c2">☁️</div>
+    <div class="butterfly b1">🦋</div>
+    <div class="butterfly b2">🦋</div>
+  </div>
+
+  <!-- Navigasi & Pemutar Musik -->
+  <header class="topbar">
+    <div class="wrap nav">
+      <a href="#home" class="brand">☀️ A Little Morning <span>for Sinta</span></a>
+      <div class="music-controls" aria-label="Kontrol Musik">
+        <button type="button" class="music-btn" id="musicBtn" title="Putar atau Jeda Musik">♫ Play</button>
+        <button type="button" class="icon-btn" id="muteBtn" title="Mute atau Unmute">🔊</button>
+        <input type="range" id="volSlider" class="vol-slider" min="0" max="1" step="0.05" value="0.6" aria-label="Volume musik" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section class="hero" id="home">
+      <div class="wrap reveal">
+        <div class="eyebrow">a little sunshine to start your day</div>
+
+        <!-- Maskot Beruang Utama (Otomatis pakai gambar kamu, atau fallback CSS bear) -->
+        <div class="bear-wrap" id="heroBear" title="Tap aku!">
+          <img
+            src="assets/mascot/maskot.jpeg"
+            alt="Beruang kecil melambaikan tangan menyapa Sinta"
+            class="mascot-photo"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='assets/mascot/bear-wave.jpg';}else{this.style.display='none';document.getElementById('cssBearFallback').classList.remove('hidden');}"
+          />
+          <div class="bear hidden" id="cssBearFallback" aria-label="Beruang kecil memakai sweater hijau">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="head">
+              <i class="eye left"></i>
+              <i class="eye right"></i>
+              <div class="muzzle"></div>
+              <div class="nose"></div>
+              <div class="smile"></div>
+            </div>
+            <div class="body"></div>
+            <div class="sweater"></div>
+            <div class="scarf"></div>
+            <div class="paw left"></div>
+            <div class="paw right"></div>
+          </div>
+        </div>
+
+        <h1>Good Morning,<br />Sinta! ☀️</h1>
+        <p class="subtitle">Another beautiful day is waiting for you.</p>
+        <p class="lead">
+          Semoga pagi ini jadi awal dari banyak hal baik yang bakal kamu temuin hari ini. Jangan lupa senyum dulu sebelum mulai aktivitas ya!
+        </p>
+        <button type="button" class="btn" id="startDayBtn">Yuk, mulai harinya! 🌻</button>
+      </div>
+    </section>
+
+    <!-- 2. MORNING CHECK-IN -->
+    <section id="checkin">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="eyebrow">how are you today?</div>
+          <h2>Morning Check-in 🌼</h2>
+          <p>Aku cuma pengen tau kabar kamu pagi ini. Jawab santai aja, ngga harus semuanya ko.</p>
+        </div>
+
+        <div class="card check-card">
+          <div class="check-top">
+            <span class="cat-badge" id="catBadge">Morning Routine</span>
+            <span class="muted" id="stepLabel">Pertanyaan 1 dari 10</span>
+          </div>
+          <div class="progress"><span id="progress"></span></div>
+
+          <div id="questionStage">
+            <div class="question" id="question">Semalam tidurnya nyenyak ngga?</div>
+            <div class="answers" id="answers"></div>
+
+            <!-- Pesan empati otomatis jika kondisi kurang fit / belum sempat ibadah -->
+            <div class="empathy-banner hidden" id="empathyBanner"></div>
+
+            <div class="note-field">
+              <label for="stepNote" class="muted">Mau tambahin cerita singkat? (opsional aja si hehe)</label>
+              <input type="text" id="stepNote" class="text-input" maxlength="200" placeholder="Tulis di sini kalo ada yang pengen diceritain..." />
+            </div>
+
+            <div class="check-actions">
+              <button type="button" class="btn light small" id="prevBtn" disabled>← Balik</button>
+              <div class="action-right">
+                <button type="button" class="btn light small" id="skipBtn">Lewati</button>
+                <button type="button" class="btn small" id="nextBtn">Lanjut →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rangkuman Sebelum Kirim -->
+          <div id="summaryStage" class="hidden">
+            <div class="question">Rangkuman pagi kamu hari ini ☀️</div>
+            <div class="summary-box" id="summaryBox"></div>
+
+            <div class="note-field">
+              <label for="extraStory" class="muted">Cerita tambahan buat hari ini (opsional)</label>
+              <textarea id="extraStory" rows="3" maxlength="800" placeholder="Kalo ada hal random atau cerita lainnya, tulis aja di sini ya.."></textarea>
+            </div>
+
+            <div class="check-actions">
+              <button type="button" class="btn light small" id="editBtn">Ubah Jawaban</button>
+              <button type="button" class="btn small" id="sendMorningBtn">Send My Morning ☀️</button>
+            </div>
+          </div>
+
+          <div class="status" id="checkStatus" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. A LITTLE REMINDER -->
+    <section id="reminder">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="eyebrow">just a little reminder</div>
+          <h2>Hey, Don't Forget 💛</h2>
+          <p>
+            Ehh, jangan lupa ya. Walaupun hari ini mungkin ngga selalu berjalan sesuai yang kamu harapin, bukan berarti semuanya jadi buruk. Nikmatin prosesnya aja, istirahat kalo memang cape, dan jangan terlalu keras sama diri sendiri.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="note">
+            <div class="emoji">🌱</div>
+            <h3>Take Your Time.</h3>
+            <p>Ngga perlu buru buru buat nyelesain semuanya. Jalanin satu satu, pelan pelan ya, okey?.</p>
+          </article>
+          <article class="note">
+            <div class="emoji">😊</div>
+            <h3>Don't Forget to Smile.</h3>
+            <p>Semoga selalu ada hal kecil yang bisa bikin kamu senyum hari ini, sesederhana apa pun itu.</p>
+          </article>
+          <article class="note">
+            <div class="emoji">🧸</div>
+            <h3>You're Doing Great.</h3>
+            <p>Kamu udah berusaha sejauh ini, jadi jangan lupa apresiasi diri kamu sendiri juga ya.</p>
+          </article>
+          <article class="note">
+            <div class="emoji">🍵</div>
+            <h3>Rest When You Need.</h3>
+            <p>Jangan lupa makan, minum air putih yang cukup, dan jangan lupa istirahat ya.</p>
+          </article>
+          <article class="note">
+            <div class="emoji">🌷</div>
+            <h3>One Step at a Time.</h3>
+            <p>Fokus ke satu langkah kecil di depan mata dulu, sisanya pelan pelan bakal ngikutin.</p>
+          </article>
+          <article class="note">
+            <div class="emoji">🦋</div>
+            <h3>Be Kind to Yourself.</h3>
+            <p>Gapapa kalo hari ini mau jalan lebih santai. Kamu juga berhak dapet waktu buat istirahat dan seneng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MINI GAMES -->
+    <section id="games">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="eyebrow">a little playtime</div>
+          <h2>Mini Games! 🎮</h2>
+          <p>Istirahat sebentar dari aktivitas. Coba main yang gampang gampang aja wkwk.</p>
+        </div>
+
+        <div class="game-grid">
+          <!-- Game 1 -->
+          <article class="card game-card">
+            <h3>Catch the Hearts 💗</h3>
+            <p>Tangkap 10 hati yang muncul. Tap hatinya sebelum ilang!</p>
+            <div class="game-stage">
+              <div class="stage-full">
+                <div id="heartScore" class="score-pill">Skor: 0 / 10</div>
+                <div id="heartField"></div>
+              </div>
+            </div>
+            <button type="button" class="btn small" id="heartStart">Mulai main</button>
+            <div class="status" id="heartMsg"></div>
+          </article>
+
+          <!-- Game 2 -->
+          <article class="card game-card">
+            <h3>Find the Hidden Star ⭐</h3>
+            <p>Ada satu bintang yang ngumpet di antara bunga. Coba temuin!</p>
+            <div class="game-stage">
+              <div id="starField"></div>
+            </div>
+            <button type="button" class="btn small" id="starReset">Acak lagi</button>
+            <div class="status" id="starMsg"></div>
+          </article>
+
+          <!-- Game 3 -->
+          <article class="card game-card">
+            <h3>Little Puzzle 🧩</h3>
+            <p>Tap dua kotak buat nuker posisi gambar beruang sampai rapi lagi!</p>
+            <div class="game-stage">
+              <div>
+                <div class="puzzle" id="puzzle"></div>
+                <div class="muted" style="margin-top:10px">Tap 2 kotak untuk menukar posisi.</div>
+              </div>
+            </div>
+            <button type="button" class="btn small" id="puzzleReset">Acak puzzle</button>
+            <div class="status" id="puzzleMsg"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. A LITTLE HOPE FOR TODAY -->
+    <section id="hope">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="eyebrow">little hopes for you</div>
+          <h2>A Little Hope for Today 🌈</h2>
+          <p>Ada beberapa hal baik yang aku harap selalu nemenin hari-hari kamu. Sentuh kartunya buat baca lengkapnya ya.</p>
+        </div>
+
+        <div class="grid">
+          <article class="note hope-card" tabindex="0">
+            <div class="emoji">🌻</div>
+            <h3>Health</h3>
+            <p>Semoga kamu selalu diberikan kesehatan.</p>
+            <p class="hope-extra">Semoga badan kamu selalu fit, ngga gampang drop, dan punya energi cukup buat nikmatin hari libur ini.</p>
+          </article>
+          <article class="note hope-card" tabindex="0">
+            <div class="emoji">🍯</div>
+            <h3>Happiness</h3>
+            <p>Semoga selalu ada alasan kecil buat tersenyum.</p>
+            <p class="hope-extra">Entah dari makanan enak, lagu favorit, atau hal sepele yang lucu, semoga hari ini ada aja yang bikin hati kamu ringan.</p>
+          </article>
+          <article class="note hope-card" tabindex="0">
+            <div class="emoji">☁️</div>
+            <h3>Peace</h3>
+            <p>Semoga pikiran dan hatimu selalu diberikan ketenangan.</p>
+            <p class="hope-extra">Semoga hal-hal yang sempat bikin kepikiran bisa pelan-pelan mereda dan kamu ngerasa lebih lega hari ini.</p>
+          </article>
+          <article class="note hope-card" tabindex="0">
+            <div class="emoji">🌟</div>
+            <h3>Dreams</h3>
+            <p>Semoga hal-hal yang sedang kamu usahakan bisa menemukan jalannya.</p>
+            <p class="hope-extra">Apa pun rencana baik yang lagi kamu siapin pelan-pelan, semoga langkahnya selalu dimudahin satu per satu.</p>
+          </article>
+          <article class="note hope-card" tabindex="0">
+            <div class="emoji">🫶</div>
+            <h3>Kindness</h3>
+            <p>Semoga selalu dikelilingi orang-orang baik.</p>
+            <p class="hope-extra">Semoga di mana pun kamu berada, kamu selalu ketemu sama orang-orang yang tulus dan bikin nyaman.</p>
+          </article>
+          <article class="note hope-card" tabindex="0">
+            <div class="emoji">🍀</div>
+            <h3>Little Things</h3>
+            <p>Semoga ada banyak kebahagiaan sederhana yang datang tanpa diduga.</p>
+            <p class="hope-extra">Hal-hal kecil yang ngga direncanain sering kali jadi bagian paling hangat dari satu hari penuh.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. A LETTER FOR YOU (AMPLOP DIGITAL) -->
+    <section id="letter">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="eyebrow">one little note</div>
+          <h2>A Letter for You 💌</h2>
+        </div>
+
+        <div class="envelope-box" id="envelopeBox">
+          <div class="envelope-icon">✉️</div>
+          <p class="envelope-title">Ada surat kecil buat Kamu</p>
+          <button type="button" class="btn" id="openLetterBtn">Buka Amplop 💌</button>
+        </div>
+
+        <!-- =========================================================
+             EDIT ISI SURAT DI BAWAH INI KAPAN SAJA
+             ========================================================= -->
+        <div class="letter hidden" id="letterPaper">
+          <p><strong>Halo Sintaaa,</strong></p>
+          <p>
+            Selamat pagi ya. Aku bikin halaman kecil ini cuma buat nyapa kamu dan mastiin kabar kamu baik-baik aja hari ini. Kalo ternyata paginya ngga berjalan sesuai harapan, gapapa juga ko. Kamu ngga harus selalu punya hari yang sempurna.
+          </p>
+          <p>
+            Makasih udah selalu berusaha ngejalanin hari-hari kamu sejauh ini. Kalo lagi cape atau badan masih kurang fit, jangan dipaksain ya, istirahat yang cukup dan jangan lupa makan teratur.
+          </p>
+          <p>
+            Semoga hari ini semuanya berjalan lancar, pikiran kamu tenang, dan banyak hal baik yang nemenin langkah kamu. Semangat terus sin :v 🌻
+          </p>
+          <p><strong>— Dari seseorang yang selalu doain hal baik buat kamu</strong></p>
+          <button type="button" class="btn light small" id="closeLetterBtn">Lipat Lagi Amplopnya</button>
+        </div>
+        <!-- ========================================================= -->
+      </div>
+    </section>
+
+    <!-- 7. SINTA'S LITTLE WISH -->
+    <section id="wish">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="eyebrow">your little corner</div>
+          <h2>What's Your Little Wish Today? ✨</h2>
+          <p>
+            Ngga harus sesuatu yang besar. Tulis aja apa yang lagi kamu harapin atau pengen kamu capai. Siapa tau suatu hari nanti semuanya bisa jadi kenyataan.
+          </p>
+        </div>
+
+        <div class="card wishbox">
+          <label for="wishText" style="font-weight:900;display:block;margin-bottom:10px">Tulis harapan kecil kamu di sini 🌷</label>
+          <textarea id="wishText" maxlength="1000" placeholder="Hari ini aku berharap..."></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap">
+            <span class="muted" id="charCount">0 / 1000</span>
+            <button type="button" class="btn" id="saveWish">Save My Wish ♡</button>
+          </div>
+          <div class="status" id="wishStatus" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. HALAMAN PENUTUP -->
+  <footer>
+    <div class="footer-bear">🐻🌻</div>
+    <h2 style="font-size:1.85rem">Have a Wonderful Day, Sinta! 🌻</h2>
+    <p>
+      Semangat menjalani harinya ya. Jangan lupa makan, jangan lupa istirahat,<br />
+      dan semoga hari ini banyak hal baik yang datang ke kamu. 💛
+    </p>
+    <button type="button" class="btn light small" id="backToMorningBtn">Back to Morning ☀️</button>
+    <p style="font-size:.78rem;margin-top:28px">made with a little care ☀️</p>
+  </footer>
+
+  <!-- Audio & Canvas Confetti -->
+<audio id="bgMusic" src="lagu.mp3" loop autoplay preload="auto"></audio>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Firebase Compat SDK + Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
+  <script src="games.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
