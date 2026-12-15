@@ -791,3 +791,8 @@ footer {
   .game-card p { min-height: 0; }
   .vol-slider { width: 44px; }
 }
+
+#confettiCanvas,
+.sky-decor {
+  pointer-events: none;
+}
