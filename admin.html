@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — A Little Morning for Sinta ☀️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- Login Box -->
+    <div id="loginBox" class="card login-card">
+      <h1>Admin Morning ☀️</h1>
+      <p class="muted">Masuk buat ngeliat jawaban & harapan dari Sinta.</p>
+      <form id="loginForm">
+        <input type="email" id="adminEmail" placeholder="Email admin" required />
+        <input type="password" id="adminPass" placeholder="Password" required />
+        <button type="submit" class="btn">Masuk</button>
+      </form>
+      <div id="loginMsg" class="status"></div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="hidden">
+      <header class="topbar">
+        <h1>☀️ Morning Dashboard</h1>
+        <button id="logoutBtn" class="btn light">Keluar</button>
+      </header>
+
+      <section class="card">
+        <h2>🌼 Morning Check-ins</h2>
+        <div id="checkinsList" class="list">Memuat data...</div>
+      </section>
+
+      <section class="card">
+        <h2>✨ Sinta's Little Wishes</h2>
+        <div id="wishesList" class="list">Memuat data...</div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
